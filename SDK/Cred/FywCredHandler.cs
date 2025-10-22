@@ -44,9 +44,9 @@ namespace SDK
         /// </summary>
         protected override void Call()
         {
-            GameObject cred_obj = Resources.Load("CredForm") as GameObject;
-            this.cred_form = GameObject.Instantiate(cred_obj);
-            this.cred_form.transform.SetParent(GameObject.Find("Canvas").transform);
+            GameObject obj = Resources.Load("CredForm") as GameObject;
+            obj.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            this.cred_form = GameObject.Instantiate(obj);
             this.cred_form.GetComponent<RectTransform>().localPosition = new Vector3(0, 0, 0);
             this.cred_form.GetComponent<RectTransform>().sizeDelta = new Vector3(0, 0, 0);
             this.cred_form.GetComponent<RectTransform>().localScale = new Vector3(1, 1, 1);
